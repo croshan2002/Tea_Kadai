@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tea Kadai — Tea, Coffee & Snacks</title>
+<meta name="description" content="Tea Kadai — your neighbourhood tea stall. Hot tea from ₹10, filter coffee ₹15, fresh snacks ₹20. Full menu and price list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+Tamil:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wood: #3b2618;
+    --wood-2: #4e3322;
+    --chai: #c8843a;
+    --chai-light: #e7b77a;
+    --gold: #f5c518;
+    --cream: #fbf4e8;
+    --paper: #fffaf1;
+    --steel: #b9c0c6;
+    --blue: #2f6f8f;
+    --ink: #2a1a10;
+    --muted: #7a6656;
+    --chalk: #1f2420;
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Poppins", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .hand { font-family: "Kalam", cursive; }
+  .container { width: min(1140px, 92%); margin-inline: auto; }
+  section { padding: 96px 0; }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background-color 250ms ease, box-shadow 250ms ease;
+  }
+  .nav.scrolled { background: rgba(59, 38, 24, 0.95); box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+  .nav .container { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.35rem; letter-spacing: 1px; }
+  .logo svg { width: 34px; height: 34px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; }
+  .nav ul a { color: #fff; text-decoration: none; font-weight: 500; font-size: .95rem; position: relative; }
+  .nav ul a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) { .nav ul a:hover::after { transform: scaleX(1); } }
+  .menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; padding: 120px 0 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: -40px; z-index: -2;
+    background: url("images/tea-kadai.webp") center/cover no-repeat;
+    animation: kenburns 22s ease-in-out infinite alternate;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(30,18,10,.55) 0%, rgba(30,18,10,.72) 60%, rgba(30,18,10,.92) 100%);
+  }
+  @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08) translate(-1%, -1%); } }
+
+  .hero-cup { width: 120px; margin: 0 auto 8px; position: relative; }
+  .steam { position: absolute; bottom: 70%; width: 10px; height: 46px; border-radius: 50%;
+    background: linear-gradient(to top, rgba(255,255,255,.75), rgba(255,255,255,0));
+    filter: blur(3px); opacity: 0; animation: steam 3s linear infinite; }
+  .steam:nth-child(1) { left: 38px; animation-delay: 0s; }
+  .steam:nth-child(2) { left: 55px; animation-delay: 1s; }
+  .steam:nth-child(3) { left: 72px; animation-delay: 2s; }
+  @keyframes steam {
+    0%   { transform: translateY(10px) scaleX(1); opacity: 0; }
+    20%  { opacity: .9; }
+    100% { transform: translateY(-50px) scaleX(2.4); opacity: 0; }
+  }
+
+  .hero h1 { font-size: clamp(3rem, 9vw, 6.5rem); line-height: 1; letter-spacing: 3px; font-weight: 700; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+  .underline { display: block; height: 6px; width: min(420px, 70%); margin: 14px auto 18px; background: var(--gold); border-radius: 6px;
+    transform-origin: left; animation: draw 900ms var(--ease-out) 600ms both; }
+  @keyframes draw { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
+  .tagline { font-size: clamp(1.4rem, 3.5vw, 2.2rem); color: var(--gold); }
+  .hero p.lead { max-width: 620px; margin: 14px auto 32px; font-size: 1.08rem; opacity: .92; }
+
+  .hero-in { opacity: 0; transform: translateY(18px); animation: rise 700ms var(--ease-out) forwards; }
+  .hero-in:nth-child(1) { animation-delay: 100ms; }
+  .hero-in:nth-child(2) { animation-delay: 220ms; }
+  .hero-in:nth-child(4) { animation-delay: 420ms; }
+  .hero-in:nth-child(5) { animation-delay: 520ms; }
+  .hero-in:nth-child(6) { animation-delay: 620ms; }
+  .hero-in:nth-child(7) { animation-delay: 720ms; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 14px 30px; border-radius: 40px; font-weight: 600; text-decoration: none;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold { background: var(--gold); color: var(--wood); box-shadow: 0 8px 24px rgba(245,197,24,.35); }
+  .btn-ghost { border: 2px solid rgba(255,255,255,.8); color: #fff; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-gold:hover { background: #ffd43b; transform: translateY(-2px); }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+  }
+  .hero-badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .hero-badges span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); padding: 8px 16px; border-radius: 30px; font-size: .9rem; backdrop-filter: blur(4px); }
+
+  .scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #fff; opacity: .7; font-size: .8rem; letter-spacing: 2px; }
+  .scroll-hint::after { content: ""; display: block; width: 2px; height: 30px; margin: 8px auto 0; background: #fff; transform-origin: top; animation: hint 1.8s var(--ease-in-out) infinite; }
+  @keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- TICKER ---------- */
+  .ticker { background: var(--gold); color: var(--wood); overflow: hidden; padding: 12px 0; font-weight: 600; }
+  .ticker-track { display: flex; gap: 48px; width: max-content; animation: marquee 30s linear infinite; }
+  .ticker-track span { white-space: nowrap; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .eyebrow { color: var(--chai); font-size: 1.5rem; }
+  .title { font-size: clamp(2rem, 4.5vw, 2.9rem); line-height: 1.15; margin-bottom: 14px; color: var(--wood); }
+  .center { text-align: center; }
+  .sub { color: var(--muted); max-width: 640px; }
+  .center .sub { margin-inline: auto; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .about-img { border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(59,38,24,.25); position: relative; }
+  .about-img img { aspect-ratio: 4/3; object-fit: cover; object-position: 60% center; }
+  .about-img .stamp { position: absolute; right: 18px; bottom: 18px; background: var(--gold); color: var(--wood); padding: 12px 18px; border-radius: 14px; font-weight: 700; text-align: center; line-height: 1.2; }
+  .about-img .stamp b { font-size: 1.6rem; display: block; }
+  .feature-list { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+  .feature-list li { display: flex; gap: 14px; align-items: flex-start; }
+  .feature-list .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #f3e2c7; font-size: 1.3rem; }
+  .feature-list b { display: block; color: var(--wood); }
+  .feature-list small { color: var(--muted); font-size: .92rem; }
+
+  /* ---------- POUR ANIMATION (signature) ---------- */
+  .pour-band { background: var(--wood); color: #fff; padding: 72px 0; overflow: hidden; }
+  .pour-grid { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: center; }
+  .pour-scene { position: relative; height: 260px; }
+  .kettle { position: absolute; top: 0; left: 30px; width: 130px; transform-origin: 80% 60%; animation: tilt 4s var(--ease-in-out) infinite; }
+  .stream { position: absolute; left: 150px; top: 58px; width: 6px; height: 130px; border-radius: 3px;
+    background: linear-gradient(var(--chai-light), var(--chai)); transform-origin: top; animation: pour 4s var(--ease-in-out) infinite; }
+  .glass { position: absolute; left: 118px; bottom: 0; width: 72px; height: 80px; border: 3px solid rgba(255,255,255,.75); border-top: 0; border-radius: 0 0 12px 12px; overflow: hidden; }
+  .glass .fill { position: absolute; inset: 0; background: linear-gradient(#f0c995 0 14%, var(--chai) 14%); transform-origin: bottom; animation: fill 4s var(--ease-in-out) infinite; }
+  @keyframes tilt { 0%,15% { transform: rotate(0); } 30%,70% { transform: rotate(28deg); } 85%,100% { transform: rotate(0); } }
+  @keyframes pour { 0%,25% { transform: scaleY(0); opacity: 0; } 32% { transform: scaleY(1); opacity: 1; } 68% { transform: scaleY(1); opacity: 1; transform-origin: top; } 75%,100% { transform: scaleY(0); opacity: 0; transform-origin: bottom; } }
+  @keyframes fill { 0%,30% { transform: scaleY(0.02); } 72%,92% { transform: scaleY(.85); } 100% { transform: scaleY(0.02); } }
+  .pour-band h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+  .pour-band h2 .hand { color: var(--gold); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+  .stat { background: var(--wood-2); border-radius: 16px; padding: 18px; text-align: center; }
+  .stat b { font-size: 2rem; color: var(--gold); display: block; line-height: 1.1; }
+  .stat small { opacity: .8; }
+
+  /* ---------- MENU ---------- */
+  .menu { background: var(--paper); }
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 34px 0 36px; }
+  .tab {
+    border: 2px solid var(--wood); background: transparent; color: var(--wood); padding: 10px 22px; border-radius: 40px;
+    font: 600 .95rem "Poppins", sans-serif; cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+  }
+  .tab:active { transform: scale(0.97); }
+  .tab[aria-selected="true"] { background: var(--wood); color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .tab:hover:not([aria-selected="true"]) { background: #f3e2c7; } }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+  .card {
+    background: #fff; border-radius: 18px; padding: 22px; position: relative; overflow: hidden;
+    box-shadow: 0 6px 22px rgba(59,38,24,.08); border: 1px solid #f0e3cf;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms ease, opacity 250ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(59,38,24,.16); }
+    .card:hover .emoji { transform: rotate(-8deg) scale(1.08); }
+  }
+  .card.hide { display: none; }
+  .card.enter { animation: cardIn 300ms var(--ease-out) both; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .emoji { font-size: 2.3rem; line-height: 1; transition: transform 200ms var(--ease-out); }
+  .price { background: var(--wood); color: var(--gold); font-weight: 700; padding: 6px 14px; border-radius: 30px; font-size: 1.05rem; white-space: nowrap; }
+  .card h3 { margin-top: 14px; color: var(--wood); font-size: 1.12rem; }
+  .card .ta { font-family: "Noto Sans Tamil", "Kalam", sans-serif; color: var(--chai); font-size: .95rem; }
+  .card p { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+  .tag { position: absolute; top: 0; left: 0; background: var(--gold); color: var(--wood); font-size: .7rem; font-weight: 700; padding: 4px 12px; border-bottom-right-radius: 12px; letter-spacing: .5px; text-transform: uppercase; }
+  .card.has-tag .top { margin-top: 8px; }
+
+  /* ---------- PRICE BOARD ---------- */
+  .board-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .chalkboard {
+    background: var(--chalk); color: #f2f2ec; border: 14px solid #8a5a35; border-radius: 10px; padding: 30px 34px;
+    box-shadow: inset 0 0 60px rgba(0,0,0,.6), 0 20px 50px rgba(0,0,0,.25); font-family: "Kalam", cursive;
+  }
+  .chalkboard h3 { font-size: 2rem; text-align: center; margin-bottom: 6px; }
+  .chalkboard h4 { color: var(--gold); font-size: 1.3rem; margin: 18px 0 6px; border-bottom: 1px dashed rgba(255,255,255,.25); }
+  .row { display: flex; align-items: baseline; gap: 8px; font-size: 1.15rem; padding: 2px 0; }
+  .row .dots { flex: 1; border-bottom: 2px dotted rgba(255,255,255,.35); transform: translateY(-5px); }
+  .row b { font-weight: 700; }
+  .chalkboard .note { text-align: center; font-size: .95rem; opacity: .7; margin-top: 16px; }
+
+  .combos { display: grid; gap: 18px; }
+  .combo {
+    background: #fff; border-radius: 18px; padding: 22px 24px; display: flex; gap: 18px; align-items: center;
+    border: 2px dashed var(--chai-light); transition: transform 200ms var(--ease-out), border-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) { .combo:hover { transform: translateX(4px); border-color: var(--chai); } }
+  .combo .emoji { font-size: 2.4rem; }
+  .combo h4 { color: var(--wood); font-size: 1.1rem; }
+  .combo p { color: var(--muted); font-size: .9rem; }
+  .combo .amt { margin-left: auto; text-align: right; }
+  .combo .amt s { color: var(--muted); font-size: .85rem; display: block; }
+  .combo .amt b { color: var(--chai); font-size: 1.6rem; }
+
+  /* ---------- TIMINGS ---------- */
+  .timings { background: linear-gradient(135deg, #2f6f8f, #24566f); color: #fff; }
+  .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+  .time-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 18px; padding: 26px 20px; text-align: center; }
+  .time-card .emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+  .time-card b { display: block; font-size: 1.15rem; }
+  .time-card small { opacity: .85; }
+  .open-now { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; background: rgba(0,0,0,.2); padding: 8px 16px; border-radius: 30px; font-weight: 600; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; position: relative; }
+  .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 1.6s var(--ease-out) infinite; }
+  .dot.closed { background: #ff6b6b; }
+  @keyframes ping { from { transform: scale(1); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+  .review { background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 6px 22px rgba(59,38,24,.08); }
+  .review .stars { color: var(--gold); letter-spacing: 2px; }
+  .review p { margin: 10px 0 14px; color: var(--ink); }
+  .review small { color: var(--muted); font-weight: 600; }
+
+  /* ---------- VISIT ---------- */
+  .visit { background: var(--paper); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+  .info-card { background: var(--wood); color: #fff; border-radius: 20px; padding: 34px; }
+  .info-card .item { display: flex; gap: 14px; margin-top: 18px; }
+  .info-card .item span:first-child { font-size: 1.4rem; }
+  .info-card a { color: var(--gold); }
+  .order-form { background: #fff; border-radius: 20px; padding: 34px; box-shadow: 0 10px 30px rgba(59,38,24,.1); }
+  .order-form label { display: block; font-weight: 600; font-size: .9rem; margin: 14px 0 6px; color: var(--wood); }
+  .order-form input, .order-form select, .order-form textarea {
+    width: 100%; padding: 12px 14px; border: 2px solid #eadbc4; border-radius: 12px; font: 16px "Poppins", sans-serif; background: var(--paper);
+    transition: border-color 200ms ease;
+  }
+  .order-form input:focus, .order-form select:focus, .order-form textarea:focus { outline: none; border-color: var(--chai); }
+  .order-form .btn { border: 0; cursor: pointer; margin-top: 20px; width: 100%; font-size: 1rem; }
+  .total { margin-top: 14px; font-weight: 600; color: var(--wood); }
+  .total b { color: var(--chai); font-size: 1.3rem; }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: #22160e; color: #cdbba8; padding: 40px 0; text-align: center; font-size: .9rem; }
+  footer .logo { justify-content: center; margin-bottom: 10px; }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: var(--d, 0ms); }
+  .reveal.left { transform: translateX(-32px); }
+  .reveal.right { transform: translateX(32px); }
+  .reveal.zoom { transform: scale(0.95); }
+  .reveal.in { opacity: 1; transform: none; }
+  /* after the reveal finishes, hover goes back to fast 200ms feedback */
+  .reveal.settled { transition: transform 200ms var(--ease-out), box-shadow 200ms ease, border-color 200ms ease; transition-delay: 0ms; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .about-grid, .board-wrap, .visit-grid, .pour-grid { grid-template-columns: 1fr; }
+    .pour-scene { margin: 0 auto; width: 260px; }
+    .time-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    section { padding: 72px 0; }
+    .menu-btn { display: block; }
+    .nav ul {
+      position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(59,38,24,.98);
+      opacity: 0; transform: translateY(-8px); pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .nav.open ul { opacity: 1; transform: none; pointer-events: auto; }
+    .nav.open { background: rgba(59,38,24,.98); }
+    .nav ul a { display: block; padding: 14px 6%; }
+    .stats { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .stat b { font-size: 1.5rem; }
+    .chalkboard { padding: 22px 18px; border-width: 10px; }
+  }
+
+  /* ---------- REDUCED MOTION: fewer + gentler, not zero ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-bg, .kettle, .stream, .glass .fill, .ticker-track, .scroll-hint::after, .dot::after { animation: none; }
+    .stream { opacity: 1; }
+    .glass .fill { transform: scaleY(.85); }
+    .steam { animation: steamFade 3s linear infinite; }
+    @keyframes steamFade { 0%,100% { opacity: 0; } 50% { opacity: .6; } }
+    .hero-in, .card.enter { animation: fadeOnly 300ms ease both; transform: none; }
+    .underline { animation: none; }
+    @keyframes fadeOnly { from { opacity: 0; } to { opacity: 1; } }
+    .reveal, .reveal.left, .reveal.right, .reveal.zoom { transform: none; transition: opacity 400ms ease; }
+    .card, .combo, .btn, .emoji { transition-property: box-shadow, background-color, border-color, opacity; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#home" class="logo">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M10 26h36v10a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16z" fill="#c8843a" stroke="#fff"/><path d="M46 30h4a6 6 0 0 1 0 12h-5"/><path d="M6 58h48"/><path d="M22 8c-3 4 3 6 0 12M30 6c-3 4 3 6 0 12M38 8c-3 4 3 6 0 12" stroke="#f5c518"/></svg>
+      TEA KADAI
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#prices">Price List</a></li>
+      <li><a href="#timings">Timings</a></li>
+      <li><a href="#visit">Visit / Order</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-cup hero-in" aria-hidden="true">
+      <span class="steam"></span><span class="steam"></span><span class="steam"></span>
+      <svg viewBox="0 0 120 90"><path d="M20 30h70v18a32 32 0 0 1-32 32h-6a32 32 0 0 1-32-32z" fill="#fff"/><path d="M90 36h6a12 12 0 0 1 0 24h-8" stroke="#fff" stroke-width="6" fill="none"/><ellipse cx="55" cy="30" rx="35" ry="6" fill="#c8843a"/><rect x="8" y="82" width="100" height="6" rx="3" fill="#fff"/></svg>
+    </div>
+    <h1 class="hero-in">TEA KADAI</h1>
+    <span class="underline" aria-hidden="true"></span>
+    <div class="tagline hand hero-in">Tea… Coffee… Snacks…</div>
+    <p class="lead hero-in">Your everyday street-side tea stall. Strong, frothy chai pulled the old way, fresh filter coffee and hot snacks — honest taste at honest prices.</p>
+    <div class="btns hero-in">
+      <a href="#prices" class="btn btn-gold">See Price List</a>
+      <a href="#visit" class="btn btn-ghost">Order Now</a>
+    </div>
+    <div class="hero-badges hero-in">
+      <span>☕ Tea ₹10</span><span>🥛 Coffee ₹15</span><span>🥟 Snacks ₹20</span>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">SCROLL</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>☕ Masala Chai ₹12</span><span>🫚 Ginger Tea ₹12</span><span>🥛 Filter Coffee ₹15</span><span>🥟 Samosa ₹20</span><span>🍋 Lemon Tea ₹10</span><span>🌶️ Bajji ₹20</span><span>🍪 Osmania Biscuit ₹10</span><span>🔥 Morning Combo ₹25</span>
+    <span>☕ Masala Chai ₹12</span><span>🫚 Ginger Tea ₹12</span><span>🥛 Filter Coffee ₹15</span><span>🥟 Samosa ₹20</span><span>🍋 Lemon Tea ₹10</span><span>🌶️ Bajji ₹20</span><span>🍪 Osmania Biscuit ₹10</span><span>🔥 Morning Combo ₹25</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal left">
+      <img src="images/tea-kadai.webp" alt="Tea master pouring tea at Tea Kadai while friends enjoy chai at a steel table" loading="lazy">
+      <div class="stamp"><b>₹10</b>a glass of happiness</div>
+    </div>
+    <div>
+      <div class="eyebrow hand reveal">Namma ooru tea kadai</div>
+      <h2 class="title reveal" style="--d:80ms">Every street needs a Tea Kadai</h2>
+      <p class="sub reveal" style="--d:160ms">Morning before work, evening after college, a break between deliveries — the tea kadai is where the whole street meets. We boil our tea dust with fresh milk, pull it high for that perfect froth, and serve it hot in a glass, every single time.</p>
+      <ul class="feature-list">
+        <li class="reveal" style="--d:220ms"><span class="ic">🫖</span><div><b>Pulled the traditional way</b><small>Long pour, thick froth, strong taste.</small></div></li>
+        <li class="reveal" style="--d:280ms"><span class="ic">🥛</span><div><b>Fresh milk, twice daily</b><small>Delivered at 5 AM and 3 PM.</small></div></li>
+        <li class="reveal" style="--d:340ms"><span class="ic">🔥</span><div><b>Snacks fried fresh</b><small>Samosa, bajji and vadai straight from the kadai.</small></div></li>
+        <li class="reveal" style="--d:400ms"><span class="ic">💸</span><div><b>Pocket-friendly prices</b><small>Tea from ₹8 — cash & UPI accepted.</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- POUR BAND -->
+<div class="pour-band">
+  <div class="container pour-grid">
+    <div class="pour-scene reveal zoom" aria-hidden="true">
+      <svg class="kettle" viewBox="0 0 140 110"><rect x="20" y="20" width="80" height="80" rx="10" fill="#cfd5da"/><rect x="20" y="20" width="80" height="12" rx="4" fill="#e9edf0"/><path d="M100 40 L135 55 L130 62 L100 55z" fill="#b9c0c6"/><path d="M20 35 C-5 40,-5 80,20 85" stroke="#9aa3aa" stroke-width="8" fill="none"/><rect x="35" y="45" width="10" height="45" rx="4" fill="#e9edf0" opacity=".6"/></svg>
+      <div class="stream"></div>
+      <div class="glass"><div class="fill"></div></div>
+    </div>
+    <div>
+      <h2 class="reveal">From the kettle to your glass <span class="hand">in 30 seconds.</span></h2>
+      <p class="reveal" style="--d:100ms; opacity:.85; margin-top:10px">Our tea master has been pulling chai on this corner for over 15 years. Watch the pour, smell the cardamom, and wait for that froth.</p>
+      <div class="stats">
+        <div class="stat reveal" style="--d:150ms"><b data-count="1200">0</b><small>glasses / day</small></div>
+        <div class="stat reveal" style="--d:220ms"><b data-count="15">0</b><small>years serving</small></div>
+        <div class="stat reveal" style="--d:290ms"><b data-count="30">0</b><small>menu items</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow hand reveal">Full menu</div>
+      <h2 class="title reveal" style="--d:80ms">What's boiling today</h2>
+      <p class="sub reveal" style="--d:160ms">Tap a category to filter. All prices include taxes.</p>
+    </div>
+    <div class="tabs reveal" style="--d:220ms" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">All</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="tea">☕ Tea</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="coffee">🥛 Coffee & Milk</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="snacks">🥟 Snacks</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="bakery">🍪 Bakery</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="cool">🧊 Coolers</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- PRICE LIST -->
+<section id="prices">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow hand reveal">Rate card</div>
+      <h2 class="title reveal" style="--d:80ms">Complete price list</h2>
+      <p class="sub reveal" style="--d:160ms">Same rates as the board at our counter — no hidden charges.</p>
+    </div>
+    <div class="board-wrap" style="margin-top:40px">
+      <div class="chalkboard reveal left" id="board">
+        <h3>☕ Tea Kadai Rates</h3>
+      </div>
+      <div>
+        <h3 class="reveal right" style="color:var(--wood); font-size:1.6rem; margin-bottom:16px">🔥 Combo Offers</h3>
+        <div class="combos">
+          <div class="combo reveal right" style="--d:80ms"><span class="emoji">🌅</span><div><h4>Morning Combo</h4><p>Tea + Bun Butter</p></div><div class="amt"><s>₹35</s><b>₹30</b></div></div>
+          <div class="combo reveal right" style="--d:140ms"><span class="emoji">🌇</span><div><h4>Evening Combo</h4><p>Masala Tea + Samosa (2 pcs)</p></div><div class="amt"><s>₹32</s><b>₹28</b></div></div>
+          <div class="combo reveal right" style="--d:200ms"><span class="emoji">☕</span><div><h4>Coffee Break</h4><p>Filter Coffee + Masala Vadai (2 pcs)</p></div><div class="amt"><s>₹35</s><b>₹30</b></div></div>
+          <div class="combo reveal right" style="--d:260ms"><span class="emoji">👬</span><div><h4>Friends Pack</h4><p>4 Tea + 4 Biscuits + 1 plate Bajji</p></div><div class="amt"><s>₹100</s><b>₹85</b></div></div>
+          <div class="combo reveal right" style="--d:320ms"><span class="emoji">🏢</span><div><h4>Office Flask</h4><p>1 litre tea (≈10 cups) with paper cups</p></div><div class="amt"><s>₹120</s><b>₹99</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMINGS -->
+<section class="timings" id="timings">
+  <div class="container center">
+    <div class="eyebrow hand reveal" style="color:var(--gold)">Open all 7 days</div>
+    <h2 class="title reveal" style="--d:80ms; color:#fff">When the kettle is on</h2>
+    <div class="open-now reveal" style="--d:140ms"><span class="dot" id="statusDot"></span><span id="statusText">Checking…</span></div>
+    <div class="time-grid">
+      <div class="time-card reveal zoom" style="--d:0ms"><span class="emoji">🌅</span><b>Early Morning</b><small>5:00 AM – 9:00 AM<br>Tea, coffee, bun</small></div>
+      <div class="time-card reveal zoom" style="--d:70ms"><span class="emoji">☀️</span><b>Day</b><small>9:00 AM – 3:00 PM<br>Full menu</small></div>
+      <div class="time-card reveal zoom" style="--d:140ms"><span class="emoji">🌇</span><b>Evening Rush</b><small>3:00 PM – 8:00 PM<br>Hot snacks fresh</small></div>
+      <div class="time-card reveal zoom" style="--d:210ms"><span class="emoji">🌙</span><b>Night</b><small>8:00 PM – 10:30 PM<br>Tea & biscuits</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow hand reveal">Regulars say</div>
+      <h2 class="title reveal" style="--d:80ms">The street's favourite stop</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review reveal" style="--d:0ms"><div class="stars">★★★★★</div><p>"Best ₹10 I spend every day. The froth on that masala chai is unreal."</p><small>— Karthik, college student</small></div>
+      <div class="review reveal" style="--d:90ms"><div class="stars">★★★★★</div><p>"Filter coffee tastes exactly like home. The samosas disappear by 6 PM — come early!"</p><small>— Priya, office regular</small></div>
+      <div class="review reveal" style="--d:180ms"><div class="stars">★★★★☆</div><p>"Our whole team gets the office flask every evening. Cheap, hot and always on time."</p><small>— Ravi, shop owner</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT / ORDER -->
+<section class="visit" id="visit">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow hand reveal">Come say vanakkam</div>
+      <h2 class="title reveal" style="--d:80ms">Visit or order ahead</h2>
+    </div>
+    <div class="visit-grid" style="margin-top:40px">
+      <div class="info-card reveal left">
+        <h3 style="font-size:1.5rem">☕ Tea Kadai</h3>
+        <div class="item"><span>📍</span><span>Main Road, near the Bus Stop<br>Your Town – 600 001</span></div>
+        <div class="item"><span>📞</span><span><a href="tel:+919876543210">+91 98765 43210</a></span></div>
+        <div class="item"><span>💬</span><span><a href="https://wa.me/919876543210" target="_blank" rel="noopener">Order on WhatsApp</a></span></div>
+        <div class="item"><span>💳</span><span>Cash · UPI · GPay · PhonePe · Paytm</span></div>
+        <div class="item"><span>🕔</span><span>5:00 AM – 10:30 PM, all days</span></div>
+        <div class="item"><span>🛵</span><span>Free delivery within 1 km for orders above ₹100</span></div>
+      </div>
+      <form class="order-form reveal right" id="orderForm">
+        <h3 style="color:var(--wood); font-size:1.4rem">Quick order</h3>
+        <label for="item">Item</label>
+        <select id="item"></select>
+        <label for="qty">Quantity</label>
+        <input id="qty" type="number" min="1" max="50" value="2">
+        <label for="name">Your name</label>
+        <input id="name" type="text" placeholder="Name" required>
+        <div class="total">Total: <b id="total">₹0</b></div>
+        <button type="submit" class="btn btn-gold">Send order on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="color:#fff">☕ TEA KADAI</div>
+  <p>Tea… Coffee… Snacks… · © <span id="year"></span> Tea Kadai. Made with chai.</p>
+</footer>
+
+<script>
+// ---------- MENU DATA (single source for cards, board, and order form) ----------
+const MENU = [
+  { cat: "tea", e: "☕", name: "Tea (Regular)", ta: "டீ", price: 10, desc: "Classic strong milk tea, pulled frothy.", tag: "Bestseller" },
+  { cat: "tea", e: "🌿", name: "Masala Tea", ta: "மசாலா டீ", price: 12, desc: "Cardamom, clove, cinnamon & ginger." },
+  { cat: "tea", e: "🫚", name: "Ginger Tea", ta: "இஞ்சி டீ", price: 12, desc: "Fresh crushed ginger — great for colds." },
+  { cat: "tea", e: "💚", name: "Elaichi Tea", ta: "ஏலக்காய் டீ", price: 12, desc: "Fragrant cardamom milk tea." },
+  { cat: "tea", e: "🍋", name: "Lemon Tea", ta: "லெமன் டீ", price: 10, desc: "Light black tea with lemon & honey." },
+  { cat: "tea", e: "🖤", name: "Black Tea", ta: "கட்டன் சாயா", price: 8, desc: "No milk, just strong decoction." },
+  { cat: "tea", e: "🌱", name: "Green Tea", ta: "கிரீன் டீ", price: 15, desc: "Light, healthy, no sugar on request." },
+  { cat: "tea", e: "🍯", name: "Honey Ginger Lemon Tea", ta: "", price: 15, desc: "Soothing herbal brew." },
+  { cat: "coffee", e: "🥛", name: "Filter Coffee", ta: "பில்டர் காபி", price: 15, desc: "South-Indian decoction with frothy milk.", tag: "Must try" },
+  { cat: "coffee", e: "☕", name: "Black Coffee", ta: "கருப்பு காபி", price: 12, desc: "Bold decoction, no milk." },
+  { cat: "coffee", e: "🌾", name: "Sukku Malli Coffee", ta: "சுக்கு மல்லி காபி", price: 15, desc: "Dry ginger & coriander herbal drink." },
+  { cat: "coffee", e: "🥛", name: "Hot Milk", ta: "பால்", price: 10, desc: "Fresh boiled milk, sugar optional." },
+  { cat: "coffee", e: "💪", name: "Boost / Horlicks", ta: "", price: 20, desc: "Malted milk drink." },
+  { cat: "coffee", e: "🌰", name: "Badam Milk", ta: "பாதாம் பால்", price: 25, desc: "Almond, saffron & cardamom milk." },
+  { cat: "snacks", e: "🥟", name: "Samosa (2 pcs)", ta: "சமோசா", price: 20, desc: "Crispy, spicy potato-onion filling.", tag: "Hot" },
+  { cat: "snacks", e: "🌶️", name: "Bajji (plate of 3)", ta: "பஜ்ஜி", price: 20, desc: "Chilli, onion or banana bajji." },
+  { cat: "snacks", e: "🟠", name: "Bonda (2 pcs)", ta: "போண்டா", price: 20, desc: "Soft potato bonda with chutney." },
+  { cat: "snacks", e: "🍩", name: "Medu Vadai (2 pcs)", ta: "உளுந்து வடை", price: 20, desc: "Crispy outside, fluffy inside." },
+  { cat: "snacks", e: "🟤", name: "Masala Vadai (2 pcs)", ta: "மசால் வடை", price: 15, desc: "Chana dal vadai with onion & curry leaves." },
+  { cat: "snacks", e: "🧅", name: "Onion Pakoda", ta: "வெங்காய பக்கோடா", price: 20, desc: "100 g crunchy pakoda." },
+  { cat: "snacks", e: "🥪", name: "Veg Puff", ta: "வெஜ் பப்ஸ்", price: 20, desc: "Flaky puff with spiced veg." },
+  { cat: "snacks", e: "🥚", name: "Egg Puff", ta: "முட்டை பப்ஸ்", price: 25, desc: "Half boiled egg in masala puff." },
+  { cat: "bakery", e: "🍞", name: "Bun Butter Jam", ta: "பன் பட்டர் ஜாம்", price: 25, desc: "Soft bun, butter and fruit jam." },
+  { cat: "bakery", e: "🍪", name: "Osmania Biscuit (2)", ta: "", price: 10, desc: "Sweet-salty, perfect with chai." },
+  { cat: "bakery", e: "🥨", name: "Rusk (2 pcs)", ta: "ரஸ்க்", price: 10, desc: "Crunchy, made for dunking." },
+  { cat: "bakery", e: "🍰", name: "Tea Cake Slice", ta: "கேக்", price: 15, desc: "Soft vanilla sponge." },
+  { cat: "bakery", e: "🧈", name: "Butter Biscuit (pack)", ta: "", price: 10, desc: "Assorted packet biscuits." },
+  { cat: "cool", e: "🍋", name: "Lemon Soda", ta: "லெமன் சோடா", price: 20, desc: "Sweet, salt or mixed." },
+  { cat: "cool", e: "🥤", name: "Rose Milk", ta: "ரோஸ் மில்க்", price: 25, desc: "Chilled rose-flavoured milk." },
+  { cat: "cool", e: "🧊", name: "Cold Coffee", ta: "", price: 30, desc: "Iced filter coffee shake." },
+];
+const CAT_LABEL = { tea: "☕ Tea", coffee: "🥛 Coffee & Milk", snacks: "🥟 Snacks", bakery: "🍪 Bakery", cool: "🧊 Coolers" };
+
+// Build menu cards
+const grid = document.getElementById("menuGrid");
+grid.innerHTML = MENU.map((m, i) => `
+  <article class="card reveal ${m.tag ? "has-tag" : ""}" data-cat="${m.cat}" style="--d:${(i % 6) * 60}ms">
+    ${m.tag ? `<span class="tag">${m.tag}</span>` : ""}
+    <div class="top"><span class="emoji">${m.e}</span><span class="price">₹${m.price}</span></div>
+    <h3>${m.name}</h3>
+    ${m.ta ? `<div class="ta">${m.ta}</div>` : ""}
+    <p>${m.desc}</p>
+  </article>`).join("");
+
+// Build chalkboard
+const board = document.getElementById("board");
+board.insertAdjacentHTML("beforeend", Object.keys(CAT_LABEL).map(c => `
+  <h4>${CAT_LABEL[c]}</h4>
+  ${MENU.filter(m => m.cat === c).map(m => `<div class="row"><span>${m.name}</span><span class="dots"></span><b>₹${m.price}</b></div>`).join("")}
+`).join("") + `<p class="note">Parcel: +₹2 per cup · Prices incl. taxes</p>`);
+
+// Order form
+const sel = document.getElementById("item"), qty = document.getElementById("qty"), totalEl = document.getElementById("total");
+sel.innerHTML = MENU.map((m, i) => `<option value="${i}">${m.name} — ₹${m.price}</option>`).join("");
+const updateTotal = () => { totalEl.textContent = "₹" + MENU[sel.value].price * Math.max(1, +qty.value || 1); };
+sel.addEventListener("change", updateTotal); qty.addEventListener("input", updateTotal); updateTotal();
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = MENU[sel.value], q = Math.max(1, +qty.value || 1), n = document.getElementById("name").value.trim();
+  const msg = `Hi Tea Kadai! Order from ${n}: ${q} x ${m.name} = ₹${m.price * q}`;
+  window.open("https://wa.me/919876543210?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+// Tabs filter — cards that appear get a short 300ms entrance (transition-free: display toggles)
+document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t === tab));
+  const f = tab.dataset.filter;
+  let n = 0;
+  grid.querySelectorAll(".card").forEach(card => {
+    const show = f === "all" || card.dataset.cat === f;
+    card.classList.toggle("hide", !show);
+    card.classList.remove("enter");
+    if (show) {
+      card.classList.add("in");
+      void card.offsetWidth; // restart animation
+      card.style.animationDelay = Math.min(n++, 8) * 40 + "ms";
+      card.classList.add("enter");
+    }
+  });
+}));
+
+// Scroll reveal — every section moves in once
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const t = en.target;
+    t.classList.add("in");
+    io.unobserve(t);
+    setTimeout(() => t.classList.add("settled"), 650 + (parseInt(getComputedStyle(t).getPropertyValue("--d")) || 0));
+    en.target.querySelectorAll?.("[data-count]").forEach(countUp);
+    if (en.target.matches("[data-count]")) countUp(en.target);
+  });
+}, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Count-up stats
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(stat) {
+  const b = stat.matches("[data-count]") ? stat : stat.querySelector("[data-count]");
+  if (!b || b.dataset.done) return; b.dataset.done = 1;
+  const end = +b.dataset.count, suffix = "+";
+  if (reduce) { b.textContent = end + suffix; return; }
+  const t0 = performance.now(), dur = 1200;
+  const step = t => { const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+    b.textContent = Math.round(end * e) + (p === 1 ? suffix : ""); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+document.querySelectorAll(".stat").forEach(s => io.observe(s));
+
+// Nav: solid on scroll + mobile toggle
+const nav = document.getElementById("nav"), menuBtn = document.getElementById("menuBtn");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40), { passive: true });
+menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); }));
+
+// Open / closed status (5:00 AM – 10:30 PM)
+(function () {
+  const d = new Date(), mins = d.getHours() * 60 + d.getMinutes(), open = mins >= 300 && mins < 1350;
+  document.getElementById("statusText").textContent = open ? "Open now — kettle is hot!" : "Closed now — opens at 5:00 AM";
+  if (!open) document.getElementById("statusDot").classList.add("closed");
+})();
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
