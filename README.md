@@ -1,15 +1,37 @@
 # Tea Kadai 
 
-A one-page website for a street-side tea stall: tea, coffee and snacks, with the full menu and price list.
+A one-page website for a street-side tea stall: tea, coffee and snacks, with the full menu and price list. Built with **Next.js** (App Router) and React.
 
-Open `index.html` in a browser. There is no build step.
+## Run it
 
-- Hero with rising steam, a gold underline that draws itself, and a slow zoom on the photo
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production
+```
+
+## Where things are
+
+| File | What it does |
+| --- | --- |
+| `data/menu.js` | **All prices**: menu items, combos, ticker, shop phone/address/timings. Edit here and every section updates. |
+| `app/page.js` | The page and all its sections |
+| `app/layout.js` | Fonts (Poppins, Kalam, Noto Sans Tamil) and page title |
+| `app/globals.css` | Design and animations |
+| `components/Menu.js` | Menu cards with category tabs |
+| `components/OrderForm.js` | Quick order: totals the bill and opens WhatsApp |
+| `components/OpenStatus.js` | Live "Open now / Closed now" badge |
+| `components/ScrollEffects.js` | Slide-in on scroll and count-up numbers |
+| `components/Nav.js` | Top bar and mobile menu |
+| `public/images/tea-kadai.webp` | Photo |
+
+## Features
+
+- Hero with rising steam, a self-drawing gold underline and a slow photo zoom
 - Moving price ticker and an animated tea pour (kettle → glass)
-- Menu of 30 items that you can filter by category (Tea, Coffee & Milk, Snacks, Bakery, Coolers)
+- 30-item menu that you can filter by category, with Tamil names
 - Chalkboard price list and combo offers
 - Opening times with a live open/closed badge
-- Quick order form that totals the bill and opens WhatsApp
 - Every section slides in as you scroll; motion is reduced when the visitor asks for less motion
 
-All prices are kept in one place, the `MENU` array in `index.html`. Edit it and the cards, the chalkboard and the order form all update.
+The phone number, address and reviews are placeholders. Replace them in `data/menu.js` and `app/page.js`.
