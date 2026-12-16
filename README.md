@@ -1,5 +1,7 @@
 # Tea Kadai 
 
+![Tea Kadai](public/images/tea-kadai.webp)
+
 A one-page website for a street-side tea stall: tea, coffee and snacks, with the full menu and price list. Built with **Next.js** (App Router) and React.
 
 ## Run it
