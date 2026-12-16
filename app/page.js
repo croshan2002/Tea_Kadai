@@ -47,16 +47,21 @@ export default function Home() {
       <section className="hero" id="home">
         <div className="hero-bg" aria-hidden="true" />
         <div className="container">
-          <div className="hero-cup hero-in" aria-hidden="true">
-            <span className="steam" /><span className="steam" /><span className="steam" />
-            <svg viewBox="0 0 120 90">
-              <path d="M20 30h70v18a32 32 0 0 1-32 32h-6a32 32 0 0 1-32-32z" fill="#fff" />
-              <path d="M90 36h6a12 12 0 0 1 0 24h-8" stroke="#fff" strokeWidth="6" fill="none" />
-              <ellipse cx="55" cy="30" rx="35" ry="6" fill="#c8843a" />
-              <rect x="8" y="82" width="100" height="6" rx="3" fill="#fff" />
-            </svg>
-          </div>
-          <h1 className="hero-in">TEA KADAI</h1>
+          <h1 className="hero-in">
+            TEA KADA
+            <span className="i-cup">
+              I
+              <span className="hero-cup" aria-hidden="true">
+                <span className="steam" /><span className="steam" /><span className="steam" />
+                <svg viewBox="0 0 120 90">
+                  <path d="M20 30h70v18a32 32 0 0 1-32 32h-6a32 32 0 0 1-32-32z" fill="#fff" />
+                  <path d="M90 36h6a12 12 0 0 1 0 24h-8" stroke="#fff" strokeWidth="6" fill="none" />
+                  <ellipse cx="55" cy="30" rx="35" ry="6" fill="#c8843a" />
+                  <rect x="8" y="82" width="100" height="6" rx="3" fill="#fff" />
+                </svg>
+              </span>
+            </span>
+          </h1>
           <span className="underline" aria-hidden="true" />
           <div className="tagline hand hero-in">Tea… Coffee… Snacks…</div>
           <p className="lead hero-in">Your everyday street-side tea stall. Strong, frothy chai pulled the old way, fresh filter coffee and hot snacks — honest taste at honest prices.</p>

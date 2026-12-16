@@ -64,20 +64,27 @@ section { padding: 96px 0; }
 }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08) translate(-1%, -1%); } }
 
-.hero-cup { width: 120px; margin: 0 auto 8px; position: relative; }
-.steam { position: absolute; bottom: 70%; width: 10px; height: 46px; border-radius: 50%;
+.i-cup { position: relative; display: inline-block; }
+/* the cup sits on top of the "I" in KADAI, sized in em so it scales with the heading */
+.hero-cup {
+  position: absolute; left: 50%; bottom: 96%; width: .62em; margin-left: -.04em; transform: translateX(-46%);
+  opacity: 0; animation: cupDrop 600ms var(--ease-out) 650ms forwards;
+}
+.hero-cup svg { display: block; width: 100%; }
+@keyframes cupDrop { from { opacity: 0; transform: translate(-46%, -14px); } to { opacity: 1; transform: translate(-46%, 0); } }
+.steam { position: absolute; bottom: 70%; width: .07em; height: .38em; border-radius: 50%;
   background: linear-gradient(to top, rgba(255,255,255,.75), rgba(255,255,255,0));
   filter: blur(3px); opacity: 0; animation: steam 3s linear infinite; }
-.steam:nth-child(1) { left: 38px; animation-delay: 0s; }
-.steam:nth-child(2) { left: 55px; animation-delay: 1s; }
-.steam:nth-child(3) { left: 72px; animation-delay: 2s; }
+.steam:nth-child(1) { left: 31%; animation-delay: 0s; }
+.steam:nth-child(2) { left: 45%; animation-delay: 1s; }
+.steam:nth-child(3) { left: 59%; animation-delay: 2s; }
 @keyframes steam {
   0%   { transform: translateY(10px) scaleX(1); opacity: 0; }
   20%  { opacity: .9; }
   100% { transform: translateY(-50px) scaleX(2.4); opacity: 0; }
 }
 
-.hero h1 { font-size: clamp(3rem, 9vw, 6.5rem); line-height: 1; letter-spacing: 3px; font-weight: 700; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+.hero h1 { margin-top: .55em; font-size: clamp(3rem, 9vw, 6.5rem); line-height: 1; letter-spacing: 3px; font-weight: 700; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
 .underline { display: block; height: 6px; width: min(420px, 70%); margin: 14px auto 18px; background: var(--gold); border-radius: 6px;
   transform-origin: left; animation: draw 900ms var(--ease-out) 600ms both; }
 @keyframes draw { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
@@ -86,11 +93,10 @@ section { padding: 96px 0; }
 
 .hero-in { opacity: 0; transform: translateY(18px); animation: rise 700ms var(--ease-out) forwards; }
 .hero-in:nth-child(1) { animation-delay: 100ms; }
-.hero-in:nth-child(2) { animation-delay: 220ms; }
-.hero-in:nth-child(4) { animation-delay: 420ms; }
-.hero-in:nth-child(5) { animation-delay: 520ms; }
-.hero-in:nth-child(6) { animation-delay: 620ms; }
-.hero-in:nth-child(7) { animation-delay: 720ms; }
+.hero-in:nth-child(3) { animation-delay: 220ms; }
+.hero-in:nth-child(4) { animation-delay: 320ms; }
+.hero-in:nth-child(5) { animation-delay: 420ms; }
+.hero-in:nth-child(6) { animation-delay: 520ms; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
 .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -299,6 +305,7 @@ footer .logo { justify-content: center; margin-bottom: 10px; }
   .steam { animation: steamFade 3s linear infinite; }
   @keyframes steamFade { 0%,100% { opacity: 0; } 50% { opacity: .6; } }
   .hero-in, .card.enter { animation: fadeOnly 300ms ease both; transform: none; }
+  .hero-cup { animation: fadeOnly 300ms ease 300ms both; transform: translateX(-46%); }
   .underline { animation: none; }
   @keyframes fadeOnly { from { opacity: 0; } to { opacity: 1; } }
   .reveal, .reveal.left, .reveal.right, .reveal.zoom { transform: none; transition: opacity 400ms ease; }
